@@ -1,0 +1,68 @@
+body{
+  background-color: #E3CACA;
+  text-align: center;
+}
+#home{
+  width: 100px;
+  height: 30px;
+  border: none;
+  border-radius: 10px;
+  font-size: 10px;
+  font-family: "Autour One";
+  margin-bottom: none;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+  background-color: #b3efa4;
+}
+#home:hover{
+  transform: scale(1.1);
+}
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); } 
+  100% { transform: scale(1); }
+}
+#header{
+  color: white;
+  font-family: 'Bagel Fat One';
+  animation: breathe 3s infinite alternate;
+  display: inline-block;
+  vertical-align: middle;
+}
+#header h1{
+  font-size: 100px;
+  margin: 0px;
+}
+#note{
+  font-family: 'Bagel Fat One';
+  font-size: 15px;
+  color: white;
+}
+input[type=text] {
+  border: 2px solid;
+  border-radius: 10px;
+  font-family: "Autour One";
+  width: 250px;
+  height: 30px;
+  margin-right: 20px;
+  margin-top: 20px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+input[type=text]:hover{
+    transform: scale(1.1);
+}
+button{
+  width: 100px;
+  height: 30px;
+  border: none;
+  border-radius: 10px;
+  font-size: 10px;
+  font-family: "Autour One";
+  margin-top: 20px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+button:hover{
+  transform: scale(1.1);
+}

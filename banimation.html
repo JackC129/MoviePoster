@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Animation Movie
+    </title>
+    <link rel="stylesheet" type="text/css" href="astyle.css" />
+    <link href='https://fonts.googleapis.com/css?family=Bagel Fat One' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Autour One' rel='stylesheet'>
+</head>
+<body>
+    <a href = 'index.html'><button id ='home'>Home</button></a><br>
+    <div id = 'header'>
+        <h1>
+            Animation Movie Posters!
+        </h1>
+    </div>
+    <div id = 'inputs'>
+        <input type="text" placeholder="What Movie..." id="myInput">
+        <button type="button" onclick="getInputValue();">Get Poster</button>
+    </div>
+    <div id="note">
+        <p>*NOTE: Because this API does not have all movie posters please use example provide to try the website*</p>
+        <p>Ex. Inside Out, Coco, Toy Story, etc.</p>
+    </div>
+    <div id = 'output'>
+
+    </div>
+    <script>
+        function getInputValue() {
+            const movieTitle = document.getElementById("myInput").value.toLowerCase();
+            if (movieTitle === "") {
+                alert("Please enter a movie title.");
+                return;
+            }
+            const apiUrl = `https://api.sampleapis.com/movies/animation`;
+
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    const outputContainer = document.getElementById('output');
+                    outputContainer.innerHTML = ''; 
+                    const filteredMovies = data.filter(movie => movie.title.toLowerCase() === movieTitle);
+                    if (filteredMovies.length > 0) {
+                        const posterUrl = filteredMovies[0].posterURL;
+                        const posterElement = document.createElement("img");
+                        posterElement.src = posterUrl;
+                        outputContainer.appendChild(posterElement);
+                    } else {
+                        alert("No poster found for the entered movie title.");
+                    }
+                })
+                .catch(error => {
+                    console.error("Error fetching data:", error);
+                    alert("An error occurred while fetching data.");
+                });
+        }
+    </script>
+</body>
+</html>
